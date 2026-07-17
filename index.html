@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QNA Seputar Jakarta</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <button
+        id="hamburgerBtn"
+        class="hamburger-btn"
+        aria-label="Buka panel input"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <h1>QNA Seputar Jakarta</h1>
+    </header>
+
+    <main>
+      <div id="cardGrid" class="card-grid"></div>
+    </main>
+
+    <!-- Overlay gelap saat panel terbuka -->
+    <div id="overlay" class="overlay"></div>
+
+    <!-- Modal Pertanyaan (muncul di tengah layar saat foto diklik) -->
+    <div id="questionOverlay" class="question-overlay">
+      <div id="questionModal" class="question-modal">
+        <div class="question-modal-label">
+          Kartu <span id="modalCardNumber"></span>
+        </div>
+        <div id="modalQuestion" class="question-modal-question"></div>
+        <div id="modalAnswer" class="question-modal-answer"></div>
+        <div id="modalStars" class="question-modal-stars"></div>
+        <button id="closeModalBtn" class="btn-primary close-modal-btn">
+          Close
+        </button>
+      </div>
+    </div>
+
+    <!-- Panel Input (Hamburger Panel) -->
+    <aside id="sidePanel" class="side-panel">
+      <div class="panel-header">
+        <h2>Kelola Pertanyaan</h2>
+        <button id="closePanelBtn" class="close-btn" aria-label="Tutup panel">
+          &times;
+        </button>
+      </div>
+
+      <form id="qnaForm" class="qna-form">
+        <input type="hidden" id="editIndex" value="" />
+
+        <label for="cardImage">Gambar Kartu</label>
+        <input type="file" id="cardImage" accept="image/*" />
+        <img
+          id="imagePreview"
+          class="image-preview"
+          alt="Preview gambar"
+          hidden
+        />
+
+        <label for="cardQuestion">Pertanyaan</label>
+        <textarea
+          id="cardQuestion"
+          rows="2"
+          placeholder="Contoh: Apa nama tugu ini?"
+          required
+        ></textarea>
+
+        <label for="cardAnswer">Jawaban</label>
+        <textarea
+          id="cardAnswer"
+          rows="2"
+          placeholder="Contoh: Monumen Nasional (Monas)"
+          required
+        ></textarea>
+
+        <label>Tingkat Kesulitan</label>
+        <div id="starPicker" class="star-picker" data-rating="3">
+          <span class="star" data-value="1">★</span>
+          <span class="star" data-value="2">★</span>
+          <span class="star" data-value="3">★</span>
+          <span class="star" data-value="4">★</span>
+          <span class="star" data-value="5">★</span>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" id="submitBtn" class="btn-primary">
+            Tambah Kartu
+          </button>
+          <button type="button" id="cancelEditBtn" class="btn-secondary" hidden>
+            Batal Edit
+          </button>
+        </div>
+      </form>
+
+      <div class="panel-list">
+        <h3>Daftar Kartu</h3>
+        <ul id="qnaList"></ul>
+      </div>
+    </aside>
+
+    <script src="script.js"></script>
+  </body>
+</html>
