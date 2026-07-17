@@ -136,7 +136,6 @@ function openQuestionModal(card, index) {
 
   modalCardNumber.textContent = index + 1;
   modalQuestion.textContent = item.question;
-  modalStars.innerHTML = `${filledStars}<span class="star-dim">${emptyStars}</span>`;
 
   questionOverlay.classList.add("active");
 }
